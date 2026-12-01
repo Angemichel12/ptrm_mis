@@ -1,0 +1,35 @@
+# Byte-compiled / optimized / cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Django
+*.log
+db.sqlite3
+db.sqlite3-journal
+
+# Collected/generated static & uploaded media (source `static/` is committed)
+/staticfiles/
+/media/
+
+# Secrets / environment
+.env
+.env.*
+*.pem
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Claude Code (local)
+.claude/

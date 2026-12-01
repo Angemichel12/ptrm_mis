@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block body %}
+{% with path=request.path %}
+<!-- Sidebar -->
+<aside id="sidebar"
+       class="fixed inset-y-0 left-0 z-30 w-64 bg-primary text-white flex flex-col
+              transform -translate-x-full md:translate-x-0 transition-transform duration-200 print:hidden">
+  <div class="h-16 flex items-center px-5 border-b border-white/15">
+    <a href="/"><img src="{% static 'img/logo-white.svg' %}" alt="PTRM-MIS Kabeza Health Center" class="h-9 w-auto"></a>
+  </div>
+  <nav class="flex-1 px-3 py-4 space-y-1 text-sm">
+    {% if user.role == "PATIENT" %}
+      <a href="{% url 'patient_portal' %}"
+         class="block rounded-lg px-3 py-2 {% if path == '/patient/' or '/patient/log' in path %}bg-white/15 font-medium{% else %}text-white/80 hover:bg-white/10{% endif %}">My Recovery</a>
+    {% else %}
+      <a href="{% url 'dashboard' %}"
+         class="block rounded-lg px-3 py-2 {% if path == '/dashboard/' %}bg-white/15 font-medium{% else %}text-white/80 hover:bg-white/10{% endif %}">Dashboard</a>
+      <a href="{% url 'patient_list' %}"
+         class="block rounded-lg px-3 py-2 {% if '/clinician/patients' in path %}bg-white/15 font-medium{% else %}text-white/80 hover:bg-white/10{% endif %}">Patients</a>
+      <a href="{% url 'reports' %}"
+         class="block rounded-lg px-3 py-2 {% if '/clinician/reports' in path %}bg-white/15 font-medium{% else %}text-white/80 hover:bg-white/10{% endif %}">Reports</a>
+    {% endif %}
+  </nav>
+</aside>
+<div id="backdrop" onclick="closeSidebar()" class="fixed inset-0 bg-black/30 z-20 hidden md:hidden"></div>
+
+<!-- Main column -->
+<div class="md:pl-64 flex flex-col min-h-screen">
+  <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-4 sm:px-6 print:hidden">
+    <div class="flex items-center gap-3">
+      <button onclick="openSidebar()" class="md:hidden text-slate-500" aria-label="Open menu">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <h1 class="text-lg font-semibold text-slate-700">{% block page_title %}{% endblock %}</h1>
+    </div>
+
+    <!-- Profile dropdown -->
+    <div class="relative">
+      <button id="profile-btn" onclick="document.getElementById('profile-menu').classList.toggle('hidden')"
+              class="flex items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-slate-100">
+        <span class="h-8 w-8 rounded-full bg-primary text-white flex items-center justify-center font-semibold text-sm">
+          {{ user.username|slice:":1"|upper }}
+        </span>
+        <span class="hidden sm:block text-sm font-medium text-slate-700">{{ user.username }}</span>
+        <svg class="h-4 w-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+      </button>
+      <div id="profile-menu" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-xl border border-slate-200 shadow-lg py-2 z-40">
+        <div class="px-4 py-2 border-b border-slate-100">
+          <p class="text-sm font-medium text-slate-700">{{ user.username }}</p>
+          <p class="text-xs text-primary">{{ user.get_role_display }}</p>
+        </div>
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button type="submit" class="w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">Sign out</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 p-4 sm:p-6 lg:p-8">
+    {% include "partials/messages.html" %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+
+<script>
+  function openSidebar(){ document.getElementById('sidebar').classList.remove('-translate-x-full'); document.getElementById('backdrop').classList.remove('hidden'); }
+  function closeSidebar(){ document.getElementById('sidebar').classList.add('-translate-x-full'); document.getElementById('backdrop').classList.add('hidden'); }
+  document.addEventListener('click', function(e){
+    const menu = document.getElementById('profile-menu'), btn = document.getElementById('profile-btn');
+    if(menu && !menu.classList.contains('hidden') && !menu.contains(e.target) && !btn.contains(e.target)) menu.classList.add('hidden');
+  });
+</script>
+{% endwith %}
+{% endblock %}

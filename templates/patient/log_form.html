@@ -1,0 +1,44 @@
+{% extends "base_app.html" %}
+
+{% block title %}Daily log - PTRM-MIS{% endblock %}
+{% block page_title %}Daily recovery log{% endblock %}
+
+{% block content %}
+<div class="max-w-lg mx-auto">
+  <a href="{% url 'patient_portal' %}" class="text-sm text-primary hover:underline">&larr; Back to my recovery</a>
+  <p class="text-sm text-slate-500 mt-1 mb-6">{{ plan.diagnosis }}</p>
+
+  <form method="post" class="bg-white rounded-xl border border-slate-200 p-6 space-y-4">
+    {% csrf_token %}
+
+    {% if form.errors %}
+      <div class="bg-danger/10 text-danger rounded-lg px-4 py-2 text-sm">
+        Please correct the highlighted values and try again.
+      </div>
+    {% endif %}
+
+    {% for field in form %}
+      <div>
+        {% if field.widget_type == "checkbox" %}
+          <label class="flex items-center gap-2 text-sm font-medium" for="{{ field.id_for_label }}">
+            {{ field }} {{ field.label }}
+          </label>
+        {% else %}
+          <label class="block text-sm font-medium mb-1" for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+        {% endif %}
+        {% for error in field.errors %}<p class="text-xs text-danger mt-1">{{ error }}</p>{% endfor %}
+      </div>
+    {% endfor %}
+
+    <div class="flex gap-3 pt-2">
+      <button type="submit"
+              class="bg-primary text-white hover:bg-primary/90 rounded-lg px-4 py-2 font-medium">
+        Submit log
+      </button>
+      <a href="{% url 'patient_portal' %}"
+         class="rounded-lg px-4 py-2 text-slate-500 hover:bg-slate-100">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

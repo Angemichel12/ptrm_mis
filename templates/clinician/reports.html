@@ -1,0 +1,54 @@
+{% extends "base_app.html" %}
+
+{% block title %}Clinical report - PTRM-MIS{% endblock %}
+{% block page_title %}Clinical Report{% endblock %}
+
+{% block content %}
+<div class="flex items-center justify-end mb-6">
+  <div class="flex gap-3 print:hidden">
+    <a href="{% url 'reports_csv' %}"
+       class="bg-success text-white hover:bg-success/90 rounded-lg px-4 py-2 text-sm font-medium">Export CSV</a>
+    <button onclick="window.print()"
+            class="bg-primary text-white hover:bg-primary/90 rounded-lg px-4 py-2 text-sm font-medium">Print</button>
+  </div>
+</div>
+
+<!-- Summary metrics -->
+<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5 mb-8">
+  <div class="bg-white rounded-xl border border-slate-200 p-5">
+    <p class="text-sm text-slate-400">Total logs</p>
+    <p class="text-3xl font-bold text-primary">{{ total_logs }}</p>
+  </div>
+  <div class="bg-white rounded-xl border border-slate-200 p-5">
+    <p class="text-sm text-slate-400">Alerts</p>
+    <p class="text-3xl font-bold {% if alert_count %}text-danger{% else %}text-slate-700{% endif %}">{{ alert_count }}</p>
+  </div>
+  <div class="bg-white rounded-xl border border-slate-200 p-5">
+    <p class="text-sm text-slate-400">Alert rate</p>
+    <p class="text-3xl font-bold text-slate-700">{{ alert_rate|floatformat:1 }}%</p>
+  </div>
+  <div class="bg-white rounded-xl border border-slate-200 p-5">
+    <p class="text-sm text-slate-400">Avg pain</p>
+    <p class="text-3xl font-bold text-slate-700">{{ avg_pain|floatformat:1|default:"—" }}</p>
+  </div>
+  <div class="bg-white rounded-xl border border-slate-200 p-5">
+    <p class="text-sm text-slate-400">Avg mobility</p>
+    <p class="text-3xl font-bold text-slate-700">{{ avg_mobility|floatformat:1|default:"—" }}%</p>
+  </div>
+</div>
+
+<!-- Plans by status -->
+<h2 class="font-semibold mb-3">Plans by status</h2>
+<div class="bg-white rounded-xl border border-slate-200 overflow-x-auto max-w-md">
+  <table class="w-full text-sm">
+    <tbody class="divide-y divide-slate-100">
+      {% for row in plans_by_status %}
+        <tr>
+          <td class="px-4 py-3">{{ row.label }}</td>
+          <td class="px-4 py-3 text-right font-medium">{{ row.count }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

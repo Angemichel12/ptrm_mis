@@ -1,0 +1,127 @@
+{% extends "base_app.html" %}
+
+{% block title %}Dashboard - PTRM-MIS{% endblock %}
+{% block page_title %}Clinical Dashboard{% endblock %}
+
+{% block content %}
+<!-- KPI cards -->
+<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-8">
+  <div class="bg-white rounded-xl border border-slate-200 p-5">
+    <p class="text-sm text-slate-400">Total patients</p>
+    <p class="text-3xl font-bold text-primary">{{ total_patients }}</p>
+  </div>
+  <div class="bg-white rounded-xl border border-slate-200 p-5">
+    <p class="text-sm text-slate-400">Active plans</p>
+    <p class="text-3xl font-bold text-primary">{{ active_plans_count }}</p>
+  </div>
+  <div class="bg-white rounded-xl border border-slate-200 p-5">
+    <p class="text-sm text-slate-400">Critical alerts</p>
+    <p class="text-3xl font-bold {% if critical_alerts %}text-danger{% else %}text-slate-700{% endif %}">{{ critical_alerts }}</p>
+  </div>
+  <div class="bg-white rounded-xl border border-slate-200 p-5">
+    <p class="text-sm text-slate-400">Completed plans</p>
+    <p class="text-3xl font-bold text-success">{{ completed_count }}</p>
+  </div>
+</div>
+
+<!-- Unresolved alerts -->
+<h2 class="font-semibold mb-3">Unresolved alerts</h2>
+<div class="bg-white rounded-xl border border-slate-200 mb-8 overflow-x-auto">
+  <table class="w-full text-sm">
+    <thead class="bg-slate-50 text-slate-500 text-left">
+      <tr>
+        <th class="px-4 py-3 font-medium">Patient</th>
+        <th class="px-4 py-3 font-medium">Date</th>
+        <th class="px-4 py-3 font-medium">Pain</th>
+        <th class="px-4 py-3 font-medium">Mobility</th>
+        <th class="px-4 py-3 font-medium">Reasons</th>
+        <th class="px-4 py-3"></th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-100">
+      {% for log in unresolved %}
+        <tr class="bg-danger/5 border-l-4 border-danger">
+          <td class="px-4 py-3 font-medium">{{ log.plan.patient }}</td>
+          <td class="px-4 py-3">{{ log.log_date }}</td>
+          <td class="px-4 py-3">{{ log.pain_score }}/10</td>
+          <td class="px-4 py-3">{{ log.mobility_index }}%</td>
+          <td class="px-4 py-3 text-danger">{{ log.alert_reasons|join:", " }}</td>
+          <td class="px-4 py-3 text-right whitespace-nowrap">
+            <a href="{% url 'patient_detail' log.plan.patient.id %}" class="text-primary hover:underline mr-3">View patient</a>
+            <form method="post" action="{% url 'resolve_alert' log.id %}" class="inline">
+              {% csrf_token %}
+              <button type="submit" class="bg-danger text-white hover:bg-danger/90 rounded-lg px-3 py-1.5 font-medium">Resolve</button>
+            </form>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6" class="px-4 py-6 text-center text-slate-400">No unresolved alerts.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="grid gap-8 lg:grid-cols-2">
+  <!-- Recent logs -->
+  <div>
+    <h2 class="font-semibold mb-3">Recent logs</h2>
+    <div class="bg-white rounded-xl border border-slate-200 overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead class="bg-slate-50 text-slate-500 text-left">
+          <tr>
+            <th class="px-4 py-3 font-medium">Patient</th>
+            <th class="px-4 py-3 font-medium">Date</th>
+            <th class="px-4 py-3 font-medium">Status</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {% for log in recent_logs %}
+            <tr>
+              <td class="px-4 py-3">{{ log.plan.patient }}</td>
+              <td class="px-4 py-3">{{ log.log_date }}</td>
+              <td class="px-4 py-3">
+                {% if log.has_alert %}
+                  <span class="bg-danger/10 text-danger rounded-full px-2 py-0.5 font-semibold">Alert</span>
+                {% else %}
+                  <span class="bg-success/10 text-success rounded-full px-2 py-0.5">Normal</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="3" class="px-4 py-6 text-center text-slate-400">No logs yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Active plans -->
+  <div>
+    <h2 class="font-semibold mb-3">Active plans</h2>
+    <div class="bg-white rounded-xl border border-slate-200 overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead class="bg-slate-50 text-slate-500 text-left">
+          <tr>
+            <th class="px-4 py-3 font-medium">Patient</th>
+            <th class="px-4 py-3 font-medium">Diagnosis</th>
+            <th class="px-4 py-3 font-medium">Started</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {% for plan in active_plans %}
+            <tr>
+              <td class="px-4 py-3">
+                <a href="{% url 'patient_detail' plan.patient.id %}" class="text-primary hover:underline">{{ plan.patient }}</a>
+              </td>
+              <td class="px-4 py-3">{{ plan.diagnosis }}</td>
+              <td class="px-4 py-3">{{ plan.start_date }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="3" class="px-4 py-6 text-center text-slate-400">No active plans.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

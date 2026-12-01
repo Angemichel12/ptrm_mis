@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 400" role="img" aria-label="Dashboard and phone showing patient recovery tracking">
+  <rect width="520" height="400" rx="28" fill="#0056B9" fill-opacity="0.06"/>
+  <circle cx="440" cy="70" r="64" fill="#0056B9" fill-opacity="0.08"/>
+  <circle cx="80" cy="345" r="54" fill="#198754" fill-opacity="0.10"/>
+  <!-- dashboard card -->
+  <rect x="36" y="64" width="338" height="248" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="36" y="64" width="338" height="38" rx="16" fill="#0056B9"/>
+  <rect x="36" y="86" width="338" height="16" fill="#0056B9"/>
+  <circle cx="56" cy="83" r="5" fill="#FFFFFF" fill-opacity="0.9"/><circle cx="74" cy="83" r="5" fill="#FFFFFF" fill-opacity="0.6"/><circle cx="92" cy="83" r="5" fill="#FFFFFF" fill-opacity="0.35"/>
+  <!-- KPI chips -->
+  <rect x="54" y="116" width="96" height="40" rx="10" fill="#0056B9" fill-opacity="0.10"/>
+  <rect x="62" y="124" width="36" height="6" rx="3" fill="#0056B9" fill-opacity="0.5"/><rect x="62" y="136" width="52" height="10" rx="5" fill="#0056B9"/>
+  <rect x="160" y="116" width="96" height="40" rx="10" fill="#C62828" fill-opacity="0.10"/>
+  <rect x="168" y="124" width="36" height="6" rx="3" fill="#C62828" fill-opacity="0.5"/><rect x="168" y="136" width="28" height="10" rx="5" fill="#C62828"/>
+  <rect x="266" y="116" width="96" height="40" rx="10" fill="#198754" fill-opacity="0.10"/>
+  <rect x="274" y="124" width="36" height="6" rx="3" fill="#198754" fill-opacity="0.5"/><rect x="274" y="136" width="44" height="10" rx="5" fill="#198754"/>
+  <!-- chart -->
+  <g stroke="#E2E8F0" stroke-width="1.5">
+    <line x1="58" y1="190" x2="358" y2="190"/><line x1="58" y1="220" x2="358" y2="220"/><line x1="58" y1="250" x2="358" y2="250"/><line x1="58" y1="280" x2="358" y2="280"/>
+  </g>
+  <polyline points="62,276 110,264 160,250 210,232 260,214 310,200 354,188" fill="none" stroke="#0056B9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="62,196 110,206 160,220 210,232 260,248 310,258 354,268" fill="none" stroke="#C62828" stroke-width="4" stroke-dasharray="8 7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="354" cy="188" r="6" fill="#0056B9" stroke="#fff" stroke-width="2"/><circle cx="354" cy="268" r="6" fill="#C62828" stroke="#fff" stroke-width="2"/>
+  <!-- phone -->
+  <rect x="338" y="132" width="140" height="244" rx="24" fill="#FFFFFF" stroke="#0056B9" stroke-width="5"/>
+  <rect x="384" y="142" width="48" height="6" rx="3" fill="#0056B9" fill-opacity="0.25"/>
+  <rect x="354" y="162" width="108" height="14" rx="7" fill="#0056B9" fill-opacity="0.15"/>
+  <rect x="354" y="192" width="50" height="7" rx="3.5" fill="#475569" fill-opacity="0.5"/>
+  <rect x="354" y="206" width="108" height="8" rx="4" fill="#E2E8F0"/><rect x="354" y="206" width="76" height="8" rx="4" fill="#C62828"/><circle cx="430" cy="210" r="9" fill="#fff" stroke="#C62828" stroke-width="3"/>
+  <rect x="354" y="232" width="50" height="7" rx="3.5" fill="#475569" fill-opacity="0.5"/>
+  <rect x="354" y="246" width="108" height="8" rx="4" fill="#E2E8F0"/><rect x="354" y="246" width="60" height="8" rx="4" fill="#0056B9"/><circle cx="414" cy="250" r="9" fill="#fff" stroke="#0056B9" stroke-width="3"/>
+  <rect x="354" y="274" width="62" height="7" rx="3.5" fill="#475569" fill-opacity="0.5"/>
+  <rect x="424" y="268" width="38" height="20" rx="10" fill="#198754"/><circle cx="452" cy="278" r="7" fill="#fff"/>
+  <rect x="354" y="312" width="108" height="34" rx="12" fill="#0056B9"/>
+  <path d="M390 329l7 7 13-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- alert bell -->
+  <g transform="translate(300 40)">
+    <circle cx="26" cy="26" r="26" fill="#C62828"/>
+    <path d="M26 12c-6 0-10 4.5-10 10v6l-3 5h26l-3-5v-6c0-5.5-4-10-10-10z" fill="#fff"/>
+    <path d="M22 36a4 4 0 0 0 8 0z" fill="#fff"/>
+    <circle cx="38" cy="12" r="6" fill="#fff"/><circle cx="38" cy="12" r="3.5" fill="#C62828"/>
+  </g>
+  <!-- recovery check -->
+  <g transform="translate(26 296)">
+    <circle cx="30" cy="30" r="30" fill="#198754" stroke="#fff" stroke-width="4"/>
+    <path d="M17 31l9 9 17-19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- plus decoration -->
+  <g fill="#0056B9" fill-opacity="0.25"><rect x="470" y="40" width="6" height="22" rx="3"/><rect x="462" y="48" width="22" height="6" rx="3"/></g>
+  <g fill="#198754" fill-opacity="0.35"><rect x="16" y="150" width="5" height="18" rx="2.5"/><rect x="9.5" y="156.5" width="18" height="5" rx="2.5"/></g>
+</svg>

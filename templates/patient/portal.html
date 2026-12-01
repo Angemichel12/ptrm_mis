@@ -1,0 +1,82 @@
+{% extends "base_app.html" %}
+
+{% block title %}My Recovery - PTRM-MIS{% endblock %}
+{% block page_title %}My Recovery{% endblock %}
+
+{% block content %}
+{% if not plan %}
+  <div class="bg-white rounded-xl border border-slate-200 p-6 text-slate-500">
+    You have no active treatment plan yet. Your clinician will set one up.
+  </div>
+{% else %}
+  <div class="grid gap-6 md:grid-cols-3">
+    <!-- Care plan -->
+    <div class="bg-white rounded-xl border border-slate-200 p-6 md:col-span-2">
+      <h2 class="font-semibold mb-3">My care plan</h2>
+      <dl class="text-sm space-y-2">
+        <div class="flex justify-between"><dt class="text-slate-400">Diagnosis</dt><dd class="font-medium">{{ plan.diagnosis }}</dd></div>
+        <div class="flex justify-between"><dt class="text-slate-400">Started</dt><dd>{{ plan.start_date }}</dd></div>
+        <div class="flex justify-between"><dt class="text-slate-400">Target end</dt><dd>{{ plan.end_date|default:"ongoing" }}</dd></div>
+        {% if days_remaining is not None %}
+          <div class="flex justify-between">
+            <dt class="text-slate-400">Days remaining</dt>
+            <dd class="font-medium {% if days_remaining < 0 %}text-danger{% else %}text-success{% endif %}">
+              {% if days_remaining < 0 %}Overdue{% else %}{{ days_remaining }} day{{ days_remaining|pluralize }}{% endif %}
+            </dd>
+          </div>
+        {% endif %}
+      </dl>
+    </div>
+
+    <!-- Today's log action -->
+    <div class="bg-white rounded-xl border border-slate-200 p-6 flex flex-col justify-center">
+      {% if logged_today %}
+        <p class="text-success font-medium text-center">Today's log submitted ✓</p>
+      {% else %}
+        <a href="{% url 'patient_log' %}"
+           class="bg-primary text-white hover:bg-primary/90 rounded-lg px-4 py-2.5 font-medium text-center">
+          Submit today's log
+        </a>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Trajectory chart -->
+  <div class="mt-6">
+    {% include "partials/trajectory_chart.html" %}
+  </div>
+
+  <!-- Recent logs -->
+  <div class="bg-white rounded-xl border border-slate-200 mt-6 overflow-x-auto">
+    <h2 class="font-semibold px-4 pt-4">Last 7 logs</h2>
+    <table class="w-full text-sm mt-2">
+      <thead class="bg-slate-50 text-slate-500 text-left">
+        <tr>
+          <th class="px-4 py-3 font-medium">Date</th>
+          <th class="px-4 py-3 font-medium">Pain</th>
+          <th class="px-4 py-3 font-medium">Mobility</th>
+          <th class="px-4 py-3 font-medium">Medication</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        {% for log in logs %}
+          <tr>
+            <td class="px-4 py-3">{{ log.log_date }}</td>
+            <td class="px-4 py-3">{{ log.pain_score }}/10</td>
+            <td class="px-4 py-3">{{ log.mobility_index }}%</td>
+            <td class="px-4 py-3">
+              {% if log.medication_taken %}
+                <span class="bg-success/10 text-success rounded-full px-2 py-0.5">Taken</span>
+              {% else %}
+                <span class="bg-danger/10 text-danger rounded-full px-2 py-0.5">Missed</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="4" class="px-4 py-6 text-center text-slate-400">No logs yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}
+{% endblock %}

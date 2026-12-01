@@ -1,0 +1,48 @@
+{% extends "base_app.html" %}
+
+{% block title %}Patients - PTRM-MIS{% endblock %}
+{% block page_title %}Patients{% endblock %}
+
+{% block content %}
+<div class="flex items-center justify-end mb-6">
+  <a href="{% url 'patient_new' %}"
+     class="bg-primary text-white hover:bg-primary/90 rounded-lg px-4 py-2 text-sm font-medium">
+    + Register patient
+  </a>
+</div>
+
+<form method="get" class="mb-4">
+  <input type="text" name="q" value="{{ query }}" placeholder="Search by name"
+         class="w-full max-w-sm rounded-lg border border-slate-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary">
+</form>
+
+{% if patients %}
+  <div class="bg-white rounded-xl border border-slate-200 overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead class="bg-slate-50 text-slate-500 text-left">
+        <tr>
+          <th class="px-4 py-3 font-medium">Name</th>
+          <th class="px-4 py-3 font-medium">Date of birth</th>
+          <th class="px-4 py-3 font-medium">Contact</th>
+          <th class="px-4 py-3"></th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        {% for patient in patients %}
+          <tr>
+            <td class="px-4 py-3 font-medium">{{ patient.first_name }} {{ patient.last_name }}</td>
+            <td class="px-4 py-3">{{ patient.date_of_birth }}</td>
+            <td class="px-4 py-3">{{ patient.contact_number|default:"—" }}</td>
+            <td class="px-4 py-3 text-right">
+              <a href="{% url 'patient_detail' patient.id %}" class="text-primary hover:underline">View</a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "partials/pagination.html" %}
+{% else %}
+  {% include "partials/empty.html" with title="No patients found" text="Register a patient to start monitoring their recovery." %}
+{% endif %}
+{% endblock %}

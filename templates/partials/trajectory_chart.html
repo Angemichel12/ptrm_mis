@@ -1,0 +1,52 @@
+<div class="bg-white rounded-xl border border-slate-200 p-6">
+  <h2 class="font-semibold mb-4">Recovery trajectory</h2>
+  {% if chart_labels %}
+    {{ chart_labels|json_script:"chart-labels" }}
+    {{ chart_mobility|json_script:"chart-mobility" }}
+    {{ chart_pain|json_script:"chart-pain" }}
+    {{ chart_alerts|json_script:"chart-alerts" }}
+    <canvas id="trajectoryChart" height="110"></canvas>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+      (function () {
+        const read = id => JSON.parse(document.getElementById(id).textContent);
+        const labels = read("chart-labels");
+        const mobility = read("chart-mobility");
+        const pain = read("chart-pain");
+        const alerts = read("chart-alerts");
+        new Chart(document.getElementById("trajectoryChart"), {
+          type: "line",
+          data: {
+            labels: labels,
+            datasets: [
+              {
+                label: "Mobility %", data: mobility, yAxisID: "y",
+                borderColor: "#0056B9", backgroundColor: "#0056B9", tension: 0.3,
+              },
+              {
+                label: "Pain (0-10)", data: pain, yAxisID: "y1",
+                borderColor: "#C62828", backgroundColor: "#C62828", tension: 0.3,
+                pointBackgroundColor: alerts.map(a => a ? "#C62828" : "#fff"),
+                pointBorderColor: "#C62828",
+                pointRadius: alerts.map(a => a ? 6 : 3),
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            interaction: { mode: "index", intersect: false },
+            scales: {
+              y:  { type: "linear", position: "left",  min: 0, max: 100,
+                    title: { display: true, text: "Mobility %" } },
+              y1: { type: "linear", position: "right", min: 0, max: 10,
+                    title: { display: true, text: "Pain (0-10)" },
+                    grid: { drawOnChartArea: false } },
+            },
+          },
+        });
+      })();
+    </script>
+  {% else %}
+    <p class="text-slate-400 text-sm">Not enough data yet to show a trajectory.</p>
+  {% endif %}
+</div>

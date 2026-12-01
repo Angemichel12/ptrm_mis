@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" role="img" aria-label="Secure patient care shield">
+  <rect width="400" height="480" fill="#0056B9"/>
+  <circle cx="340" cy="60" r="110" fill="#FFFFFF" fill-opacity="0.06"/>
+  <circle cx="30" cy="440" r="130" fill="#FFFFFF" fill-opacity="0.06"/>
+  <!-- shield -->
+  <path d="M200 90l112 40v90c0 82-50 128-112 160-62-32-112-78-112-160v-90z" fill="#FFFFFF"/>
+  <path d="M200 112l92 33v75c0 68-40 107-92 135-52-28-92-67-92-135v-75z" fill="#0056B9" fill-opacity="0.08"/>
+  <!-- cross -->
+  <path d="M184 160h32a6 6 0 0 1 6 6v28h28a6 6 0 0 1 6 6v32a6 6 0 0 1-6 6h-28v28a6 6 0 0 1-6 6h-32a6 6 0 0 1-6-6v-28h-28a6 6 0 0 1-6-6v-32a6 6 0 0 1 6-6h28v-28a6 6 0 0 1 6-6z" fill="#0056B9" transform="translate(0 -2)"/>
+  <!-- pulse line -->
+  <polyline points="120,232 170,232 184,208 204,262 222,222 236,232 280,232" fill="none" stroke="#0056B9" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="120,232 170,232 184,208 204,262 222,222 236,232 280,232" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- check badge -->
+  <circle cx="280" cy="300" r="34" fill="#198754" stroke="#FFFFFF" stroke-width="6"/>
+  <path d="M264 301l11 11 20-23" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

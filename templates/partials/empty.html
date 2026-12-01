@@ -1,0 +1,6 @@
+{% load static %}
+<div class="text-center py-12">
+  <img src="{% static 'img/empty-state.svg' %}" alt="" class="mx-auto w-48">
+  <p class="mt-4 font-semibold text-slate-700">{{ title|default:"Nothing here yet" }}</p>
+  <p class="text-sm text-slate-500">{{ text|default:"Records will appear here once they are added." }}</p>
+</div>

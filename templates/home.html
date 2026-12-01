@@ -1,0 +1,40 @@
+{% extends "base_public.html" %}
+{% load static %}
+
+{% block title %}PTRM-MIS - Patient Recovery Monitoring{% endblock %}
+
+{% block content %}
+<section class="grid md:grid-cols-2 gap-8 items-center py-12">
+  <div>
+    <h1 class="text-4xl font-extrabold text-primary">Continuous Post-Discharge Care</h1>
+    <p class="mt-4 text-slate-700">
+      Kabeza Health Center — track recovery at home, catch complications early,
+      and keep clinicians and patients connected.
+    </p>
+    <a href="{% url 'login' %}"
+       class="inline-block mt-6 bg-primary text-white hover:bg-primary/90 rounded-lg px-5 py-3 font-medium">
+      Get Started / Sign In
+    </a>
+  </div>
+  <img src="{% static 'img/hero.svg' %}"
+       alt="Dashboard and phone showing patient recovery tracking" class="w-full max-w-lg mx-auto">
+</section>
+
+<section class="grid gap-6 sm:grid-cols-3 mt-6">
+  <div class="bg-white rounded-xl border border-slate-200 p-6">
+    <img src="{% static 'img/icon-daily-log.svg' %}" alt="" class="h-14 w-14">
+    <h3 class="mt-4 font-semibold text-slate-700">Daily Recovery Logs</h3>
+    <p class="text-sm text-slate-500">Patients report pain, mobility and medication adherence each day from home.</p>
+  </div>
+  <div class="bg-white rounded-xl border border-slate-200 p-6">
+    <img src="{% static 'img/icon-alert.svg' %}" alt="" class="h-14 w-14">
+    <h3 class="mt-4 font-semibold text-slate-700">Real-Time Clinical Alerts</h3>
+    <p class="text-sm text-slate-500">Dangerous values are flagged automatically so clinicians act before it is too late.</p>
+  </div>
+  <div class="bg-white rounded-xl border border-slate-200 p-6">
+    <img src="{% static 'img/icon-analytics.svg' %}" alt="" class="h-14 w-14">
+    <h3 class="mt-4 font-semibold text-slate-700">Dual-Axis Recovery Analytics</h3>
+    <p class="text-sm text-slate-500">Visualize mobility and pain trajectories on one chart to see the recovery trend.</p>
+  </div>
+</section>
+{% endblock %}

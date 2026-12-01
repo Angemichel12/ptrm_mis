@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Sign In - PTRM-MIS{% endblock %}
+
+{% block body %}
+<div class="min-h-screen grid md:grid-cols-2">
+  <img src="{% static 'img/login-side.svg' %}" alt="" class="hidden md:block h-full w-full object-cover">
+
+  <div class="flex items-center justify-center p-8">
+    <div class="w-full max-w-sm">
+      <img src="{% static 'img/logo.svg' %}" alt="PTRM-MIS Kabeza Health Center" class="h-10 w-auto mb-8">
+      <h1 class="text-2xl font-bold text-primary mb-1">Sign In</h1>
+      <p class="text-sm text-slate-500 mb-6">Enter your credentials to continue</p>
+
+      {% if form.errors %}
+        <div class="bg-danger/10 text-danger rounded-lg px-4 py-2 text-sm mb-4">
+          Invalid username or password.
+        </div>
+      {% endif %}
+
+      <form method="post" class="space-y-4">
+        {% csrf_token %}
+        <div>
+          <label class="block text-sm font-medium mb-1">Username</label>
+          <input type="text" name="username" autofocus required
+                 class="w-full rounded-lg border border-slate-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary">
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Password</label>
+          <input type="password" name="password" required
+                 class="w-full rounded-lg border border-slate-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary">
+        </div>
+        <button type="submit"
+                class="w-full bg-primary text-white hover:bg-primary/90 rounded-lg px-4 py-2 font-medium">
+          Sign In
+        </button>
+      </form>
+
+      <a href="/" class="inline-block mt-6 text-sm text-primary hover:underline">&larr; Back to home</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

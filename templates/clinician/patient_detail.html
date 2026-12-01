@@ -1,0 +1,112 @@
+{% extends "base_app.html" %}
+
+{% block title %}{{ patient }} - PTRM-MIS{% endblock %}
+{% block page_title %}{{ patient.first_name }} {{ patient.last_name }}{% endblock %}
+
+{% block content %}
+<a href="{% url 'patient_list' %}" class="text-sm text-primary hover:underline">&larr; Back to patients</a>
+<div class="mb-6"></div>
+
+<div class="grid gap-6 md:grid-cols-3">
+  <!-- Profile -->
+  <div class="bg-white rounded-xl border border-slate-200 p-6">
+    <h2 class="font-semibold mb-3">Profile</h2>
+    <dl class="text-sm space-y-2">
+      <div class="flex justify-between"><dt class="text-slate-400">Date of birth</dt><dd>{{ patient.date_of_birth }}</dd></div>
+      <div class="flex justify-between"><dt class="text-slate-400">Contact</dt><dd>{{ patient.contact_number|default:"—" }}</dd></div>
+      <div class="flex justify-between"><dt class="text-slate-400">Login</dt><dd>{{ patient.user.username }}</dd></div>
+    </dl>
+  </div>
+
+  <!-- Plans -->
+  <div class="bg-white rounded-xl border border-slate-200 p-6 md:col-span-2">
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="font-semibold">Treatment plans</h2>
+      {% if not active_plan %}
+        <a href="{% url 'plan_new' patient.id %}"
+           class="bg-primary text-white hover:bg-primary/90 rounded-lg px-3 py-1.5 text-sm font-medium">
+          + Assign plan
+        </a>
+      {% endif %}
+    </div>
+
+    {% if active_plan %}
+      <div class="flex gap-2 mb-3">
+        <form method="post" action="{% url 'plan_complete' active_plan.id %}" class="inline">
+          {% csrf_token %}
+          <button type="submit" class="bg-success text-white hover:bg-success/90 rounded-lg px-3 py-1.5 text-sm font-medium">Mark Completed</button>
+        </form>
+        <form method="post" action="{% url 'plan_readmit' active_plan.id %}" class="inline">
+          {% csrf_token %}
+          <button type="submit" class="bg-danger text-white hover:bg-danger/90 rounded-lg px-3 py-1.5 text-sm font-medium">Mark Readmitted</button>
+        </form>
+      </div>
+    {% endif %}
+    <div class="space-y-2 text-sm">
+      {% for plan in plans %}
+        <div class="flex items-center justify-between border border-slate-100 rounded-lg px-3 py-2">
+          <div>
+            <p class="font-medium">{{ plan.diagnosis }}</p>
+            <p class="text-slate-400">{{ plan.start_date }} &rarr; {{ plan.end_date|default:"ongoing" }}</p>
+          </div>
+          <span class="rounded-full px-2 py-0.5
+            {% if plan.status == 'COMPLETED' %}bg-success/10 text-success
+            {% elif plan.status == 'READMITTED' %}bg-danger/10 text-danger
+            {% else %}bg-primary/10 text-primary{% endif %}">{{ plan.get_status_display }}</span>
+        </div>
+      {% empty %}
+        <p class="text-slate-400">No treatment plans yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<!-- Trajectory chart -->
+<div class="mt-6">
+  {% include "partials/trajectory_chart.html" %}
+</div>
+
+<!-- Logs -->
+<div class="flex items-center justify-between mt-6 mb-3">
+  <h2 class="font-semibold">Recovery logs</h2>
+  <div class="flex gap-1 text-sm">
+    <a href="?" class="rounded-lg px-3 py-1.5 {% if show != 'alerts' %}bg-primary text-white{% else %}text-slate-500 hover:bg-slate-100{% endif %}">All</a>
+    <a href="?show=alerts" class="rounded-lg px-3 py-1.5 {% if show == 'alerts' %}bg-danger text-white{% else %}text-slate-500 hover:bg-slate-100{% endif %}">Alerts</a>
+  </div>
+</div>
+<div class="bg-white rounded-xl border border-slate-200 overflow-x-auto">
+  <table class="w-full text-sm">
+    <thead class="bg-slate-50 text-slate-500 text-left">
+      <tr>
+        <th class="px-4 py-3 font-medium">Date</th>
+        <th class="px-4 py-3 font-medium">Pain</th>
+        <th class="px-4 py-3 font-medium">Mobility</th>
+        <th class="px-4 py-3 font-medium">Medication</th>
+        <th class="px-4 py-3 font-medium">Status</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-100">
+      {% for log in logs %}
+        <tr>
+          <td class="px-4 py-3">{{ log.log_date }}</td>
+          <td class="px-4 py-3">{{ log.pain_score }}/10</td>
+          <td class="px-4 py-3">{{ log.mobility_index }}%</td>
+          <td class="px-4 py-3">{% if log.medication_taken %}Taken{% else %}Missed{% endif %}</td>
+          <td class="px-4 py-3">
+            {% if log.has_alert %}
+              <span class="bg-danger/10 text-danger rounded-full px-2 py-0.5 font-semibold">Alert</span>
+            {% else %}
+              <span class="bg-success/10 text-success rounded-full px-2 py-0.5">Normal</span>
+            {% endif %}
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5" class="px-4 py-6 text-center text-slate-400">
+          {% if show == 'alerts' %}No alerts for this patient.{% else %}No logs submitted yet.{% endif %}
+        </td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "partials/pagination.html" %}
+{% endblock %}

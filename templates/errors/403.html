@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Access Denied - PTRM-MIS{% endblock %}
+
+{% block body %}
+<div class="min-h-screen flex items-center justify-center p-4">
+  <div class="text-center py-16">
+    <img src="{% static 'img/error-403.svg' %}" alt="" class="mx-auto w-56">
+    <h1 class="mt-6 text-2xl font-bold text-danger">Access Denied</h1>
+    <p class="text-slate-600">Your role does not have permission to open this page.</p>
+    <a href="{% url 'home_redirect' %}"
+       class="inline-block mt-6 bg-primary text-white hover:bg-primary/90 rounded-lg px-5 py-2 font-medium">
+      Back to my page
+    </a>
+  </div>
+</div>
+{% endblock %}
