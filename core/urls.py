@@ -10,6 +10,8 @@ urlpatterns = [
     path("clinician/patients/new/", clinician.patient_new, name="patient_new"),
     path("clinician/patients/<int:patient_id>/", clinician.patient_detail, name="patient_detail"),
     path("clinician/patients/<int:patient_id>/plan/new/", clinician.plan_new, name="plan_new"),
+    path("clinician/patients/<int:patient_id>/analyze/", clinician.analyze_plan, name="analyze_plan"),
+    path("clinician/patients/<int:patient_id>/analyze/result/", clinician.analyze_plan_result, name="analyze_plan_result"),
     path("clinician/alerts/<int:log_id>/resolve/", clinician.resolve_alert, name="resolve_alert"),
     path("clinician/plans/<int:plan_id>/complete/", clinician.set_plan_status,
          {"new_status": "COMPLETED"}, name="plan_complete"),

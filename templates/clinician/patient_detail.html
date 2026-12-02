@@ -4,7 +4,13 @@
 {% block page_title %}{{ patient.first_name }} {{ patient.last_name }}{% endblock %}
 
 {% block content %}
-<a href="{% url 'patient_list' %}" class="text-sm text-primary hover:underline">&larr; Back to patients</a>
+<div class="flex items-center justify-between">
+  <a href="{% url 'patient_list' %}" class="text-sm text-primary hover:underline">&larr; Back to patients</a>
+  <a href="{% url 'analyze_plan' patient.id %}"
+     class="bg-primary text-white hover:bg-primary/90 rounded-lg px-4 py-2 text-sm font-medium">
+    ✨ AI analysis
+  </a>
+</div>
 <div class="mb-6"></div>
 
 <div class="grid gap-6 md:grid-cols-3">

@@ -3,11 +3,12 @@ import csv
 from django.contrib import messages
 from django.core.paginator import Paginator
 from django.db.models import Avg, Q
-from django.http import HttpResponse
+from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
+from core import ai
 from core.charts import build_trajectory
 from core.decorators import role_required
 from core.forms import PatientRegistrationForm, TreatmentPlanForm
@@ -69,6 +70,40 @@ def set_plan_status(request, plan_id, new_status):
         plan.save()
         messages.success(request, f"Plan marked {plan.get_status_display()}.")
     return redirect("patient_detail", patient_id=plan.patient_id)
+
+
+def _current_plan(patient):
+    return (patient.plans.filter(status=ACTIVE).first()
+            or patient.plans.order_by("-created_at").first())
+
+
+@role_required("CLINICIAN", "ADMIN")
+def analyze_plan(request, patient_id):
+    """Render the analysis page shell instantly; the result is fetched async."""
+    patient = get_object_or_404(Patient, id=patient_id)
+    plan = _current_plan(patient)
+    if not plan:
+        messages.error(request, "This patient has no treatment plan to analyse.")
+        return redirect("patient_detail", patient_id=patient.id)
+    return render(request, "clinician/analysis.html",
+                  {"patient": patient, "plan": plan,
+                   "configured": ai.is_configured(), "has_logs": plan.logs.exists()})
+
+
+@role_required("CLINICIAN", "ADMIN")
+def analyze_plan_result(request, patient_id):
+    """Run the Claude analysis and return it as JSON (called by the page's spinner)."""
+    patient = get_object_or_404(Patient, id=patient_id)
+    plan = _current_plan(patient)
+    if not plan or not plan.logs.exists():
+        return JsonResponse({"error": "There are no recovery logs yet to analyse."}, status=400)
+    if not ai.is_configured():
+        return JsonResponse({"error": "AI analysis is not configured. Add your "
+                                      "ANTHROPIC_API_KEY to the .env file."}, status=400)
+    try:
+        return JsonResponse({"analysis": ai.analyze_treatment_plan(plan)})
+    except Exception as exc:
+        return JsonResponse({"error": f"Could not generate the analysis: {exc}"}, status=502)
 
 
 @role_required("CLINICIAN", "ADMIN")

@@ -20,6 +20,7 @@ db.sqlite3-journal
 # Secrets / environment
 .env
 .env.*
+!.env.example
 *.pem
 
 # Editors / IDEs
