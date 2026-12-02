@@ -29,10 +29,10 @@ class Command(BaseCommand):
         # (first, last, dob, diagnosis, profile) where profile shapes the 14-day trajectory.
         people = [
             ("John", "Doe", "1980-05-14", "Post-op knee replacement", "recovering"),
-            ("Mary", "Smith", "1975-09-02", "Hip fracture rehab", "recovering"),
-            ("Peter", "Jones", "1968-01-20", "Cardiac surgery recovery", "high_pain"),
-            ("Sarah", "Brown", "1990-11-11", "Post-op shoulder repair", "missed_meds"),
-            ("David", "Lee", "1985-03-30", "Appendectomy recovery", "completed"),
+            ("Akineza", "Mary", "1975-09-02", "Hip fracture rehab", "recovering"),
+            ("Uwumuremyi", "Jones", "1968-01-20", "Cardiac surgery recovery", "high_pain"),
+            ("Mukamuhire", "Janine", "1990-11-11", "Post-op shoulder repair", "missed_meds"),
+            ("Nyinawumuntu", "Dative", "1985-03-30", "Appendectomy recovery", "completed"),
         ]
 
         for i, (first, last, dob, diagnosis, profile) in enumerate(people, start=1):

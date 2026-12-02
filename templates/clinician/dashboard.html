@@ -4,6 +4,15 @@
 {% block page_title %}Clinical Dashboard{% endblock %}
 
 {% block content %}
+{% if user.role == "ADMIN" %}
+<div class="flex items-center justify-end mb-4">
+  <a href="{% url 'staff_new' %}"
+     class="bg-primary text-white hover:bg-primary/90 rounded-lg px-4 py-2 text-sm font-medium">
+    + Register clinician / nurse
+  </a>
+</div>
+{% endif %}
+
 <!-- KPI cards -->
 <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-8">
   <div class="bg-white rounded-xl border border-slate-200 p-5">

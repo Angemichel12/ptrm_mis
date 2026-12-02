@@ -1,6 +1,6 @@
 from django.urls import path
 
-from core.views import auth, clinician, patient, public
+from core.views import auth, clinician, patient, public, staff
 
 urlpatterns = [
     path("", public.home, name="home"),
@@ -19,6 +19,8 @@ urlpatterns = [
          {"new_status": "READMITTED"}, name="plan_readmit"),
     path("clinician/reports/", clinician.reports, name="reports"),
     path("clinician/reports/csv/", clinician.reports_csv, name="reports_csv"),
+    path("admin-staff/", staff.staff_list, name="staff_list"),
+    path("admin-staff/new/", staff.staff_new, name="staff_new"),
     path("patient/", patient.portal, name="patient_portal"),
     path("patient/log/", patient.log_submit, name="patient_log"),
 ]

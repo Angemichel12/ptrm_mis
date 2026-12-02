@@ -31,9 +31,15 @@ except ImportError:
 SECRET_KEY = 'django-insecure-n#z6x3p83kpw)ydl+3jal6*5x1vzwb6of@&=1y7ap4-h!e5y^b'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# DEBUG defaults to True for local development; set DEBUG=False in the environment
+# (e.g. in production) to switch the database over to PostgreSQL (see DATABASES below).
+DEBUG = os.environ.get('DEBUG', 'True').lower() in ('1', 'true', 'yes', 'on')
 
-ALLOWED_HOSTS = []
+# With DEBUG=False, Django refuses any host not listed here. Provide a comma-separated
+# ALLOWED_HOSTS env var in production (e.g. "example.com,www.example.com").
+ALLOWED_HOSTS = [h.strip() for h in os.environ.get('ALLOWED_HOSTS', '').split(',') if h.strip()]
+if DEBUG:
+    ALLOWED_HOSTS += ['localhost', '127.0.0.1', 'testserver']
 
 
 # Application definition
@@ -86,13 +92,35 @@ LOGOUT_REDIRECT_URL = '/'
 
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
+#
+# Local development (DEBUG=True) uses SQLite. In production (DEBUG=False) the app
+# connects to PostgreSQL via the DATABASE_URL env var (e.g. a Neon connection string
+# such as postgresql://USER:PASSWORD@HOST/DB?sslmode=require&channel_binding=require).
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+if DEBUG:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
     }
-}
+else:
+    import dj_database_url
+
+    database_url = os.environ.get('DATABASE_URL')
+    if not database_url:
+        raise RuntimeError(
+            'DEBUG is False but DATABASE_URL is not set. Add the PostgreSQL '
+            'connection string to the environment (see .env.example).'
+        )
+    DATABASES = {
+        'default': dj_database_url.parse(
+            database_url,
+            conn_max_age=600,
+            conn_health_checks=True,
+            ssl_require=True,
+        )
+    }
 
 
 # Password validation

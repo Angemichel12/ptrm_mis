@@ -46,6 +46,44 @@ class PatientRegistrationForm(TailwindMixin, forms.ModelForm):
         return patient
 
 
+class StaffRegistrationForm(TailwindMixin, forms.ModelForm):
+    """Creates a staff login (Clinician / Nurse or Admin) from the dashboard."""
+    STAFF_ROLES = [
+        (User.Role.CLINICIAN, User.Role.CLINICIAN.label),
+        (User.Role.ADMIN, User.Role.ADMIN.label),
+    ]
+
+    role = forms.ChoiceField(choices=STAFF_ROLES, initial=User.Role.CLINICIAN,
+                             help_text="Clinician / Nurse can manage patients; "
+                                       "Admin can also register staff.")
+    password = forms.CharField(widget=forms.PasswordInput, min_length=8,
+                               help_text="Temporary password; share it with the staff member.")
+
+    class Meta:
+        model = User
+        fields = ["username", "first_name", "last_name", "email", "role", "password"]
+
+    def clean_username(self):
+        username = self.cleaned_data["username"]
+        if User.objects.filter(username=username).exists():
+            raise forms.ValidationError("That username is already taken.")
+        return username
+
+    def save(self, commit=True):
+        role = self.cleaned_data["role"]
+        user = User.objects.create_user(
+            username=self.cleaned_data["username"],
+            password=self.cleaned_data["password"],
+            first_name=self.cleaned_data.get("first_name", ""),
+            last_name=self.cleaned_data.get("last_name", ""),
+            email=self.cleaned_data.get("email", ""),
+            role=role,
+            # Admins get Django admin-site access; clinicians/nurses do not.
+            is_staff=(role == User.Role.ADMIN),
+        )
+        return user
+
+
 class TreatmentPlanForm(TailwindMixin, forms.ModelForm):
     class Meta:
         model = TreatmentPlan
