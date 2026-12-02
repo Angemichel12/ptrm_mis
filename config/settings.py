@@ -28,7 +28,11 @@ except ImportError:
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-n#z6x3p83kpw)ydl+3jal6*5x1vzwb6of@&=1y7ap4-h!e5y^b'
+# In production set SECRET_KEY in the environment; the insecure default is for local dev only.
+SECRET_KEY = os.environ.get(
+    'SECRET_KEY',
+    'django-insecure-n#z6x3p83kpw)ydl+3jal6*5x1vzwb6of@&=1y7ap4-h!e5y^b',
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
 # DEBUG defaults to True for local development; set DEBUG=False in the environment
@@ -56,6 +60,8 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    # WhiteNoise serves static files in production; must sit right after SecurityMiddleware.
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -161,6 +167,19 @@ STATIC_URL = 'static/'
 
 STATICFILES_DIRS = [BASE_DIR / 'static']
 
+# Where collectstatic gathers files for production; WhiteNoise serves from here.
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+# Compress and hash static files so WhiteNoise can cache them aggressively.
+STORAGES = {
+    'default': {
+        'BACKEND': 'django.core.files.storage.FileSystemStorage',
+    },
+    'staticfiles': {
+        'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
+    },
+}
+
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
@@ -175,3 +194,22 @@ MAILERS = {
 # Claude API (AI treatment-plan analysis). Key comes from the .env file.
 ANTHROPIC_API_KEY = os.environ.get('ANTHROPIC_API_KEY', '')
 ANTHROPIC_MODEL = os.environ.get('ANTHROPIC_MODEL', 'claude-opus-4-8')
+
+
+# Production security hardening (only when DEBUG=False).
+# Platforms like Render/Railway/Heroku terminate TLS at a proxy and forward the
+# original scheme in X-Forwarded-Proto, so trust that header before redirecting.
+if not DEBUG:
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    SECURE_SSL_REDIRECT = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = 31536000  # 1 year
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    SECURE_HSTS_PRELOAD = True
+
+    # Needed for HTTPS POSTs (login, forms) once served from a real domain.
+    # Set CSRF_TRUSTED_ORIGINS in the env, e.g. "https://myapp.onrender.com".
+    CSRF_TRUSTED_ORIGINS = [
+        o.strip() for o in os.environ.get('CSRF_TRUSTED_ORIGINS', '').split(',') if o.strip()
+    ]
